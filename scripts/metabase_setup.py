@@ -2,7 +2,10 @@
 
 Run after `docker compose up -d postgres metabase` and the loader have finished.
 
-    MB_ADMIN_EMAIL=you@example.com MB_ADMIN_PASSWORD='choose-one' python3 scripts/metabase_setup.py
+    MB_ADMIN_EMAIL=you@example.com python3 scripts/metabase_setup.py
+    (or: docker compose --profile setup run --rm setup)
+
+The password is prompted for, hidden, unless MB_ADMIN_PASSWORD is set.
 
 On a fresh Metabase it completes first-run setup with those credentials. On one that is
 already set up it logs in with them. It then registers the Postgres database and creates
@@ -12,6 +15,7 @@ the dashboard; delete old ones in the Metabase UI.
 Standard library only.
 """
 
+import getpass
 import json
 import os
 import sys
@@ -22,7 +26,7 @@ import uuid
 
 MB = os.environ.get("MB_URL", "http://localhost:3000").rstrip("/")
 EMAIL = os.environ.get("MB_ADMIN_EMAIL")
-PASSWORD = os.environ.get("MB_ADMIN_PASSWORD")
+PASSWORD = os.environ.get("MB_ADMIN_PASSWORD")  # optional; prompted for if unset
 # Metabase reaches Postgres over the compose network, so host is the service name.
 PG = {
     "host": os.environ.get("PG_HOST", "postgres"),
@@ -102,8 +106,12 @@ def card(s, db, name, sql, display, viz=None, tags=None, description=None):
 
 
 def main():
-    if not EMAIL or not PASSWORD:
-        sys.exit("Set MB_ADMIN_EMAIL and MB_ADMIN_PASSWORD first.")
+    global EMAIL, PASSWORD
+    if not EMAIL:
+        EMAIL = input("Metabase admin email: ").strip()
+    if not PASSWORD:
+        PASSWORD = getpass.getpass("Choose a Metabase admin password (typing is hidden): ")
+    print("Waiting for Metabase to finish starting (first start can take 2-3 minutes)...")
     wait_for_metabase()
     s = get_session()
     db = get_database(s)

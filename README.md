@@ -43,7 +43,7 @@ All analysis lives in Postgres (`sql/`):
 
 ## Reproduce
 
-Requires Docker and Python 3.
+Requires Docker. On a Mac, double-click `run_all.command`, or run the steps by hand:
 
 ```bash
 python3 scripts/fetch_data.py                 # ~80 MB gz, a few minutes

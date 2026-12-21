@@ -4,3 +4,4 @@ dashboard/docs/
 __pycache__/
 .DS_Store
 dashboard/index.html
+logs/
