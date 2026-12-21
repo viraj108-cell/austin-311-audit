@@ -8,6 +8,6 @@ cd "$(dirname "$0")/.."
 psql "$PGURL" -v ON_ERROR_STOP=1 -f sql/01_schema.sql
 gzip -dc "$FILE" | psql "$PGURL" -v ON_ERROR_STOP=1 \
   -c "\copy raw.sr_311 FROM STDIN WITH (FORMAT csv, HEADER true)"
-for f in sql/02_core.sql sql/03_quality_checks.sql sql/04_marts.sql; do
+for f in sql/02_core.sql sql/03_quality_checks.sql sql/04_marts.sql sql/05_route_join.sql; do
   echo "== $f"; psql "$PGURL" -v ON_ERROR_STOP=1 -f "$f"
 done

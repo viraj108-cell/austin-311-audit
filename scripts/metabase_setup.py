@@ -160,17 +160,28 @@ def main():
         FROM mart.missed_collection_district ORDER BY raw_index DESC
         """,
         "bar", {"graph.dimensions": ["district"], "graph.metrics": ["raw_index", "same_weekday_index"]})
+    cards["routeday"] = card(s, db, "Missed garbage: median hours to close by route pickup day, 2023-25",
+        "SELECT service_day, median_hours FROM mart.route_day_summary ORDER BY day_order",
+        "bar", {"graph.dimensions": ["service_day"], "graph.metrics": ["median_hours"]})
+    cards["routedist"] = card(s, db, "Missed garbage by district: raw vs same-pickup-day index",
+        """
+        SELECT 'District ' || district AS district, pct_on_thu_fri_routes, raw_index, same_service_day_index
+        FROM mart.route_day_district ORDER BY raw_index DESC
+        """,
+        "bar", {"graph.dimensions": ["district"], "graph.metrics": ["raw_index", "same_service_day_index"]})
     cards["change"] = card(s, db, "Median hours to close: 2016-18 vs 2023-25",
         """
         SELECT service_family,
                ROUND(early_p50::numeric, 1)  AS median_hours_2016_18,
                ROUND(recent_p50::numeric, 1) AS median_hours_2023_25,
                ROUND(100 * p50_change::numeric, 0) AS pct_change,
-               CASE WHEN early_period_reliable THEN 'yes' ELSE 'no (auto-close era)' END AS comparable
+               CASE WHEN NOT early_period_reliable THEN 'no (auto-close era)'
+                    WHEN NOT no_program_change THEN 'no (moved to booked appointments 2025)'
+                    ELSE 'yes' END AS comparable
         FROM mart.period_compare JOIN mart.family_meta USING (service_family)
         WHERE district = 'Citywide' AND closure_meaning = 'field service'
           AND early_n >= 1000 AND recent_n >= 1000
-        ORDER BY early_period_reliable DESC, p50_change DESC
+        ORDER BY (early_period_reliable AND no_program_change) DESC, p50_change DESC
         """,
         "table",
         {"table.column_formatting": [{"columns": ["pct_change"], "type": "range",
@@ -212,9 +223,10 @@ def main():
     layout = [  # (card, col, row, size_x, size_y)
         ("timed", 0, 0, 8, 3), ("gap", 8, 0, 8, 3), ("d9", 16, 0, 8, 3),
         ("heat", 0, 3, 24, 8),
-        ("missed", 0, 11, 12, 8), ("trendd", 12, 11, 12, 8),
-        ("change", 0, 19, 14, 10), ("trendf", 14, 19, 10, 10),
-        ("dq", 0, 29, 12, 7),
+        ("routeday", 0, 11, 10, 8), ("routedist", 10, 11, 14, 8),
+        ("missed", 0, 19, 12, 8), ("trendd", 12, 19, 12, 8),
+        ("change", 0, 27, 14, 10), ("trendf", 14, 27, 10, 10),
+        ("dq", 0, 37, 12, 7),
     ]
     dashcards = []
     for i, (key, col, row, sx, sy) in enumerate(layout):

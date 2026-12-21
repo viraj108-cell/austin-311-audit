@@ -78,6 +78,7 @@ scripts/load.sh            bulk load + build
 scripts/metabase_setup.py  creates the Metabase cards and dashboard via API
 docker-compose.yml         Postgres 16 + Metabase
 analysis/                  bootstrap CIs, threshold sensitivity, route-day spatial join
+sql/05_route_join.sql      route-join results as tables for Metabase
 run_all.command            one-click Mac runner (Docker)
 memo/findings_memo.pdf     one-page memo
 dashboard/data/*.json      mart extracts behind the charts
