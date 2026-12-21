@@ -3,3 +3,4 @@ data/*.csv.gz
 dashboard/docs/
 __pycache__/
 .DS_Store
+dashboard/index.html
