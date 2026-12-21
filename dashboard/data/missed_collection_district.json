@@ -1,0 +1,10 @@
+[{"district":1,"requests":17872,"p50_hours":66.7,"p90_hours":154.7,"share_within_48h":0.358,"share_filed_thu_fri":0.586,"raw_index":1.343,"weekday_adjusted_index":1.012}, 
+ {"district":2,"requests":17961,"p50_hours":40.4,"p90_hours":161.1,"share_within_48h":0.649,"share_filed_thu_fri":0.078,"raw_index":0.813,"weekday_adjusted_index":1.022}, 
+ {"district":3,"requests":11952,"p50_hours":54.9,"p90_hours":155.3,"share_within_48h":0.452,"share_filed_thu_fri":0.299,"raw_index":1.105,"weekday_adjusted_index":1.037}, 
+ {"district":4,"requests":10319,"p50_hours":70.9,"p90_hours":166.8,"share_within_48h":0.316,"share_filed_thu_fri":0.778,"raw_index":1.428,"weekday_adjusted_index":1.022}, 
+ {"district":5,"requests":19397,"p50_hours":38.4,"p90_hours":140.9,"share_within_48h":0.694,"share_filed_thu_fri":0.081,"raw_index":0.772,"weekday_adjusted_index":0.981}, 
+ {"district":6,"requests":7409,"p50_hours":42.0,"p90_hours":144.2,"share_within_48h":0.553,"share_filed_thu_fri":0.490,"raw_index":0.845,"weekday_adjusted_index":0.970}, 
+ {"district":7,"requests":13383,"p50_hours":62.8,"p90_hours":148.6,"share_within_48h":0.447,"share_filed_thu_fri":0.573,"raw_index":1.264,"weekday_adjusted_index":0.974}, 
+ {"district":8,"requests":15060,"p50_hours":37.7,"p90_hours":126.0,"share_within_48h":0.693,"share_filed_thu_fri":0.093,"raw_index":0.760,"weekday_adjusted_index":0.960}, 
+ {"district":9,"requests":14816,"p50_hours":68.8,"p90_hours":234.3,"share_within_48h":0.307,"share_filed_thu_fri":0.346,"raw_index":1.385,"weekday_adjusted_index":1.169}, 
+ {"district":10,"requests":18248,"p50_hours":67.0,"p90_hours":141.6,"share_within_48h":0.343,"share_filed_thu_fri":0.584,"raw_index":1.348,"weekday_adjusted_index":0.993}]
