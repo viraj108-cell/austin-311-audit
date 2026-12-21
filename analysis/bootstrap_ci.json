@@ -1,0 +1,332 @@
+{
+ "index_2025": {
+  "label": "Type-adjusted index, 2025",
+  "reps": 1000,
+  "districts": {
+   "1": {
+    "index": 1.043,
+    "ci_low": 1.005,
+    "ci_high": 1.092
+   },
+   "2": {
+    "index": 0.907,
+    "ci_low": 0.869,
+    "ci_high": 0.945
+   },
+   "3": {
+    "index": 0.984,
+    "ci_low": 0.953,
+    "ci_high": 1.017
+   },
+   "4": {
+    "index": 1.095,
+    "ci_low": 1.042,
+    "ci_high": 1.141
+   },
+   "5": {
+    "index": 0.892,
+    "ci_low": 0.844,
+    "ci_high": 0.937
+   },
+   "6": {
+    "index": 0.932,
+    "ci_low": 0.879,
+    "ci_high": 1.049
+   },
+   "7": {
+    "index": 1.06,
+    "ci_low": 1.006,
+    "ci_high": 1.14
+   },
+   "8": {
+    "index": 0.869,
+    "ci_low": 0.819,
+    "ci_high": 0.912
+   },
+   "9": {
+    "index": 1.081,
+    "ci_low": 1.051,
+    "ci_high": 1.119
+   },
+   "10": {
+    "index": 1.069,
+    "ci_low": 1.016,
+    "ci_high": 1.126
+   }
+  },
+  "max_min_gap": {
+   "point": 1.26,
+   "ci_low": 1.219,
+   "ci_high": 1.35
+  },
+  "d4_over_d8": {
+   "point": 1.26,
+   "ci_low": 1.194,
+   "ci_high": 1.322
+  }
+ },
+ "index_2023_25": {
+  "label": "Type-adjusted index, 2023-2025",
+  "reps": 1000,
+  "districts": {
+   "1": {
+    "index": 1.067,
+    "ci_low": 1.042,
+    "ci_high": 1.098
+   },
+   "2": {
+    "index": 0.93,
+    "ci_low": 0.904,
+    "ci_high": 0.954
+   },
+   "3": {
+    "index": 0.983,
+    "ci_low": 0.953,
+    "ci_high": 1.003
+   },
+   "4": {
+    "index": 1.093,
+    "ci_low": 1.066,
+    "ci_high": 1.124
+   },
+   "5": {
+    "index": 0.884,
+    "ci_low": 0.856,
+    "ci_high": 0.909
+   },
+   "6": {
+    "index": 0.953,
+    "ci_low": 0.927,
+    "ci_high": 1.003
+   },
+   "7": {
+    "index": 1.062,
+    "ci_low": 1.035,
+    "ci_high": 1.104
+   },
+   "8": {
+    "index": 0.884,
+    "ci_low": 0.853,
+    "ci_high": 0.923
+   },
+   "9": {
+    "index": 1.09,
+    "ci_low": 1.068,
+    "ci_high": 1.129
+   },
+   "10": {
+    "index": 1.126,
+    "ci_low": 1.09,
+    "ci_high": 1.16
+   }
+  },
+  "max_min_gap": {
+   "point": 1.274,
+   "ci_low": 1.248,
+   "ci_high": 1.32
+  },
+  "d4_over_d8": {
+   "point": 1.237,
+   "ci_low": 1.18,
+   "ci_high": 1.287
+  }
+ },
+ "index_2023_25_excl_missed": {
+  "label": "Type-adjusted index excluding missed pickups, 2023-2025",
+  "reps": 1000,
+  "districts": {
+   "1": {
+    "index": 0.979,
+    "ci_low": 0.961,
+    "ci_high": 1.014
+   },
+   "2": {
+    "index": 1.023,
+    "ci_low": 0.996,
+    "ci_high": 1.049
+   },
+   "3": {
+    "index": 0.954,
+    "ci_low": 0.924,
+    "ci_high": 0.979
+   },
+   "4": {
+    "index": 1.0,
+    "ci_low": 0.976,
+    "ci_high": 1.027
+   },
+   "5": {
+    "index": 0.99,
+    "ci_low": 0.959,
+    "ci_high": 1.012
+   },
+   "6": {
+    "index": 1.033,
+    "ci_low": 0.997,
+    "ci_high": 1.085
+   },
+   "7": {
+    "index": 1.026,
+    "ci_low": 0.998,
+    "ci_high": 1.077
+   },
+   "8": {
+    "index": 1.022,
+    "ci_low": 0.979,
+    "ci_high": 1.101
+   },
+   "9": {
+    "index": 1.043,
+    "ci_low": 1.022,
+    "ci_high": 1.086
+   },
+   "10": {
+    "index": 1.012,
+    "ci_low": 0.978,
+    "ci_high": 1.044
+   }
+  },
+  "max_min_gap": {
+   "point": 1.092,
+   "ci_low": 1.071,
+   "ci_high": 1.174
+  },
+  "d4_over_d8": {
+   "point": 0.978,
+   "ci_low": 0.906,
+   "ci_high": 1.032
+  }
+ },
+ "missed_raw_2023_25": {
+  "label": "Missed pickups, raw index, 2023-2025",
+  "reps": 1000,
+  "districts": {
+   "1": {
+    "index": 1.343,
+    "ci_low": 1.267,
+    "ci_high": 1.402
+   },
+   "2": {
+    "index": 0.813,
+    "ci_low": 0.765,
+    "ci_high": 0.855
+   },
+   "3": {
+    "index": 1.105,
+    "ci_low": 1.061,
+    "ci_high": 1.171
+   },
+   "4": {
+    "index": 1.428,
+    "ci_low": 1.341,
+    "ci_high": 1.505
+   },
+   "5": {
+    "index": 0.772,
+    "ci_low": 0.726,
+    "ci_high": 0.812
+   },
+   "6": {
+    "index": 0.845,
+    "ci_low": 0.798,
+    "ci_high": 0.895
+   },
+   "7": {
+    "index": 1.264,
+    "ci_low": 1.153,
+    "ci_high": 1.313
+   },
+   "8": {
+    "index": 0.76,
+    "ci_low": 0.716,
+    "ci_high": 0.798
+   },
+   "9": {
+    "index": 1.385,
+    "ci_low": 1.307,
+    "ci_high": 1.445
+   },
+   "10": {
+    "index": 1.348,
+    "ci_low": 1.275,
+    "ci_high": 1.405
+   }
+  },
+  "max_min_gap": {
+   "point": 1.879,
+   "ci_low": 1.829,
+   "ci_high": 1.941
+  },
+  "d4_over_d8": {
+   "point": 1.879,
+   "ci_low": 1.828,
+   "ci_high": 1.941
+  }
+ },
+ "missed_weekday_2023_25": {
+  "label": "Missed pickups, same-weekday index, 2023-2025",
+  "reps": 1000,
+  "districts": {
+   "1": {
+    "index": 1.011,
+    "ci_low": 1.001,
+    "ci_high": 1.019
+   },
+   "2": {
+    "index": 1.021,
+    "ci_low": 1.009,
+    "ci_high": 1.032
+   },
+   "3": {
+    "index": 1.037,
+    "ci_low": 1.025,
+    "ci_high": 1.048
+   },
+   "4": {
+    "index": 1.022,
+    "ci_low": 1.015,
+    "ci_high": 1.034
+   },
+   "5": {
+    "index": 0.981,
+    "ci_low": 0.969,
+    "ci_high": 0.99
+   },
+   "6": {
+    "index": 0.97,
+    "ci_low": 0.799,
+    "ci_high": 0.987
+   },
+   "7": {
+    "index": 0.974,
+    "ci_low": 0.853,
+    "ci_high": 0.984
+   },
+   "8": {
+    "index": 0.96,
+    "ci_low": 0.939,
+    "ci_high": 0.972
+   },
+   "9": {
+    "index": 1.169,
+    "ci_low": 1.137,
+    "ci_high": 1.196
+   },
+   "10": {
+    "index": 0.992,
+    "ci_low": 0.984,
+    "ci_high": 0.998
+   }
+  },
+  "max_min_gap": {
+   "point": 1.218,
+   "ci_low": 1.187,
+   "ci_high": 1.456
+  },
+  "d4_over_d8": {
+   "point": 1.065,
+   "ci_low": 1.049,
+   "ci_high": 1.093
+  }
+ }
+}

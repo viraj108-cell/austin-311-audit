@@ -1,0 +1,25 @@
+{
+ "description": "Missed-garbage 311 requests (ARR - Garbage), 2023-2025, joined by location to current ARR garbage collection routes (dataset brxe-dmqm, 197 routes, service_day Mon-Fri). Excludes duplicates, open tickets and requests outside council districts. Run Dec 21, 2026 with analysis/route_join.js.",
+ "requests": 69318,
+ "matched_to_route": 69043,
+ "by_service_day": {
+  "Monday":    {"requests": 15413, "median_hours": 36.0, "share_filed_same_or_next_day": 0.87},
+  "Tuesday":   {"requests": 13453, "median_hours": 36.8, "share_filed_same_or_next_day": 0.87},
+  "Wednesday": {"requests": 10584, "median_hours": 37.9, "share_filed_same_or_next_day": 0.86},
+  "Thursday":  {"requests": 12607, "median_hours": 67.6, "share_filed_same_or_next_day": 0.86},
+  "Friday":    {"requests": 16986, "median_hours": 66.5, "share_filed_same_or_next_day": 0.64, "note": "next day is Saturday; many Friday misses are reported Monday"}
+ },
+ "by_district": [
+  {"district": 1,  "requests": 9093, "pct_on_thu_fri_routes": 81, "raw_index": 1.51, "same_service_day_index": 1.09},
+  {"district": 2,  "requests": 8390, "pct_on_thu_fri_routes": 0,  "raw_index": 0.88, "same_service_day_index": 1.04},
+  {"district": 3,  "requests": 5592, "pct_on_thu_fri_routes": 50, "raw_index": 1.28, "same_service_day_index": 1.06},
+  {"district": 4,  "requests": 4328, "pct_on_thu_fri_routes": 96, "raw_index": 1.59, "same_service_day_index": 1.06},
+  {"district": 5,  "requests": 9716, "pct_on_thu_fri_routes": 0,  "raw_index": 0.84, "same_service_day_index": 0.99},
+  {"district": 6,  "requests": 3888, "pct_on_thu_fri_routes": 0,  "raw_index": 0.85, "same_service_day_index": 0.97},
+  {"district": 7,  "requests": 6164, "pct_on_thu_fri_routes": 48, "raw_index": 1.02, "same_service_day_index": 0.98},
+  {"district": 8,  "requests": 7133, "pct_on_thu_fri_routes": 3,  "raw_index": 0.79, "same_service_day_index": 0.91},
+  {"district": 9,  "requests": 5835, "pct_on_thu_fri_routes": 81, "raw_index": 1.68, "same_service_day_index": 1.25},
+  {"district": 10, "requests": 8904, "pct_on_thu_fri_routes": 82, "raw_index": 1.47, "same_service_day_index": 0.95}
+ ],
+ "caveat": "Route boundaries are the current (2026) layer; routes that changed during 2023-2025 would be misassigned. Index = district median vs citywide median for the same service day, volume-weighted geometric mean, cells with 30+ requests."
+}

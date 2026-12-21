@@ -40,6 +40,13 @@ INSERT INTO mart.family_meta VALUES
     ('Storm debris collection',     'one-off disaster event'),
     ('Other',                       'unmapped');
 
+-- Program changes that make close times before and after a year incomparable
+DROP TABLE IF EXISTS mart.program_change CASCADE;
+CREATE TABLE mart.program_change (service_family text, from_year int, note text);
+INSERT INTO mart.program_change VALUES
+    ('Bulk & brush collection', 2025,
+     'Jan 2025: ARR moved bulk and brush from biannual scheduled sweeps to booked on-demand appointments; close time now includes booking lead time');
+
 -------------------------------------------------------------------------------
 -- 2. Cell stats: family x year x district, with citywide benchmarks via windows
 -------------------------------------------------------------------------------
@@ -161,6 +168,7 @@ SELECT
     fm.closure_meaning,
     s.district_spread,
     (COALESCE(e.share_in_autoclose_era, 0) < 0.05)                     AS trend_reliable,
+    pc.note                                                            AS program_change_note,
     LAG(y.city_p50_hours) OVER w                                       AS prior_year_p50,
     y.city_p50_hours / NULLIF(LAG(y.city_p50_hours) OVER w, 0) - 1     AS p50_yoy_change,
     FIRST_VALUE(y.city_p50_hours) OVER w                               AS first_year_p50
@@ -168,6 +176,7 @@ FROM yearly y
 JOIN mart.family_meta fm USING (service_family)
 LEFT JOIN spread s USING (service_family, created_year)
 LEFT JOIN era e USING (service_family, created_year)
+LEFT JOIN mart.program_change pc ON pc.service_family = y.service_family AND y.created_year >= pc.from_year
 WINDOW w AS (PARTITION BY y.service_family ORDER BY y.created_year);
 
 -------------------------------------------------------------------------------
@@ -202,7 +211,9 @@ SELECT
     r.p90_hours / NULLIF(e.p90_hours, 0) - 1 AS p90_change,
     (SELECT AVG(in_autoclose_era::int) FROM core.service_request sr
       WHERE sr.service_family = e.service_family AND sr.created_year BETWEEN 2016 AND 2018
-        AND NOT sr.is_open) < 0.05 AS early_period_reliable
+        AND NOT sr.is_open) < 0.05 AS early_period_reliable,
+    NOT EXISTS (SELECT 1 FROM mart.program_change pc
+                WHERE pc.service_family = e.service_family AND pc.from_year <= 2025) AS no_program_change
 FROM stats e
 JOIN stats r
   ON r.service_family = e.service_family

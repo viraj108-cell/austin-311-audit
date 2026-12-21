@@ -2,7 +2,7 @@
 
 **Question:** Do City of Austin 311 response times differ by council district and request type, and has that changed over the years?
 
-**Short answer:** Request type matters far more than district. The district gap that does exist (District 4 took 1.26x as long as District 8 in 2025 for the same request types) is almost entirely missed trash, recycling and compost pickups, and most of that comes from what weekday the missed pickup was reported. Reports filed Thursday or Friday wait out the weekend, and some districts' collection days fall late in the week. Compared within the same weekday, 9 of 10 districts sit within 4% of the citywide norm. District 9 is the one real outlier.
+**Short answer:** Request type matters far more than district. The district gap that does exist (District 4 took 1.26x as long as District 8 in 2025 for the same request types; 95% interval 1.19 to 1.32) is almost entirely missed trash pickups, and it comes from the city's collection calendar. Joining 69,043 missed-garbage reports to Austin Resource Recovery's route map shows 81% to 96% of reports in Districts 1, 4, 9 and 10 come from Thursday or Friday routes, against 0% to 3% in Districts 2, 5, 6 and 8. Those reports close in a median of 67 hours against 36 to 38 for Monday to Wednesday routes, because they wait out the weekend. Compared on the same pickup day, nine districts sit within 9% of the norm. District 9 is the one gap the calendar doesn't explain (25% slower).
 
 - One-page findings memo: [`memo/findings_memo.pdf`](memo/findings_memo.pdf)
 - Dashboard: Metabase, built by [`scripts/metabase_setup.py`](scripts/metabase_setup.py)
@@ -32,6 +32,17 @@ After all exclusions, **2,209,055 requests** are timed.
 **Type-adjusted district index.** A raw district median mixes up *where* with *what*: a district that files lots of fast-closing parking complaints looks fast. So each district's median for a request family and year is divided by the citywide median for that same family and year, and those ratios are combined as a volume-weighted geometric mean. 1.00 = typical, 1.10 = 10% slower than typical for that district's request mix.
 
 **Weekday control.** For missed pickups, each district-weekday median is compared with the citywide median for the same weekday. That isolates the scheduling effect.
+
+## Robustness checks
+
+All in `analysis/`. Each one was run because a finding could have been an artifact.
+
+| Check | Question | Result |
+|---|---|---|
+| `route_join.js` + `route_join_results.json` | Is the weekday effect really the collection calendar? | Yes. Spatial join of missed-garbage reports to ARR's 197 garbage routes (`brxe-dmqm`): Thursday and Friday routes close in about 67 hours, Monday to Wednesday about 37; 86% to 87% of reports are filed the day of pickup or the next day |
+| `bootstrap_ci.py` | Are the district gaps bigger than noise? | Yes. 1,000 replicates resampling whole days (same-day tickets are not independent). 2025 District 4 / District 8: 1.26 (1.19 to 1.32). Excluding missed pickups, 8 of 10 districts can't be told apart from the norm |
+| `sensitivity.py` | Do my exclusion thresholds drive the findings? | No. Batch threshold 10 / 25 / 50 / none, minimum cell size 10 / 30 / 100, auto-close share 1% / 3% / 10%: the 2025 gap stays 1.26 to 1.28, same slowest and fastest districts, District 9 same-weekday index 1.17 throughout |
+| Workload vs close time | Did parks and bulk pickup just get busier? | Parks: requests more than doubled 2020 to 2023, but after volume fell by half in 2024, median close time stayed about 4x the pre-2022 level. Bulk: ARR moved bulk and brush to booked appointments in Jan 2025, so its close time now includes booking lead time; it is flagged not comparable (`mart.program_change`) |
 
 ## SQL highlights
 
@@ -66,6 +77,8 @@ scripts/fetch_data.py      Socrata extract, month by month
 scripts/load.sh            bulk load + build
 scripts/metabase_setup.py  creates the Metabase cards and dashboard via API
 docker-compose.yml         Postgres 16 + Metabase
+analysis/                  bootstrap CIs, threshold sensitivity, route-day spatial join
+run_all.command            one-click Mac runner (Docker)
 memo/findings_memo.pdf     one-page memo
 dashboard/data/*.json      mart extracts behind the charts
 ```
@@ -75,4 +88,5 @@ dashboard/data/*.json      mart extracts behind the charts
 - Close time is not time to first action; for some services the crew may arrive well before the ticket closes.
 - Requests with no council district (155,981, mostly outside city limits) are excluded from district comparisons.
 - 2026 runs only through Dec 20 and has more open tickets, so its numbers lean slightly fast.
+- Route boundaries in the spatial join are the current (2026) layer; routes that changed during 2023-2025 would be misassigned.
 - About 23% of requests fall in an "Other" family (many small, short-lived request types) and are left out of the family-level analysis.
