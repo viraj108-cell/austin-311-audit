@@ -1,26 +1,26 @@
 # Austin 311 response times
 
-Does Austin fix things faster in some parts of the city than others? I looked at 2.6 million 311 requests from 2014 to December 2026 to find out.
+This project compares the time that Austin uses to close 311 requests in each council district. The data has 2.6 million requests from 2014 to December 2026.
 
-Mostly no. What you ask for matters much more than where you live. In 2025, District 4 waited 1.26 times as long as District 8 for the same kinds of requests, but almost all of that gap is missed trash pickups.
+The type of request has a much larger effect than the district. In 2025, District 4 waited 1.26 times as long as District 8 for the same types of requests. Missed trash pickups cause almost all of that difference.
 
-The trash gap comes from the calendar. In Districts 1, 4, 9 and 10, most missed pickups are on Thursday or Friday routes, so the report sits through the weekend. Those take about 67 hours to close, against about 37 for routes earlier in the week. Compare the same pickup day and nine of the ten districts are within 9% of normal. District 9 is still 25% slower, and I don't know why.
+The trash difference comes from the calendar. In Districts 1, 4, 9 and 10, most missed pickups are on Thursday or Friday routes, so the request stays open through the weekend. Those requests close in approximately 67 hours, and requests from earlier routes close in approximately 37 hours.
 
-The [one-page memo](memo/findings_memo.pdf) has the full findings.
+For the same pickup day, nine of the ten districts are within 9% of the usual time. District 9 is 25% slower, and I do not know the cause.
 
-## The messy part
+The [one-page memo](memo/findings_memo.pdf) has all the findings.
 
-The data needed a lot of cleaning before any of this could be trusted.
+## Data preparation
 
-- From 2016 to 2021 some departments closed most tickets automatically at 180 days, so the close date doesn't mean anything was fixed. I took out 76,351 of those.
-- Some tickets were closed in bulk, sometimes thousands in the same minute. I took out 110,226.
-- The same request often changed names over the years. I grouped 404 labels into 30 types.
+- From 2016 to 2021, some departments closed most tickets automatically at 180 days. That close date does not show a repair, so I removed 76,351 of those tickets.
+- Some tickets closed in bulk, sometimes thousands in one minute. I removed 110,226 of them.
+- The names of the request types changed during the years. I put 404 labels into 30 types.
 
-That left 2,209,055 requests. I use medians, since a few tickets stay open for months and wreck the averages. I also reran the 2025 gap with different cutoffs, and it stayed between 1.26 and 1.28.
+This leaves 2,209,055 requests. I use medians because a few tickets stay open for months and distort the averages. With different limits, the 2025 difference stayed between 1.26 and 1.28.
 
-## Run it
+## Run the project
 
-You need Docker. The download is about 80 MB.
+Docker is necessary. The download is approximately 80 MB.
 
 ```bash
 python3 scripts/fetch_data.py
@@ -30,8 +30,8 @@ MB_ADMIN_EMAIL=you@example.com MB_ADMIN_PASSWORD='pick-one' python3 scripts/meta
 open http://localhost:3000
 ```
 
-On a Mac, once the data is downloaded, you can double-click `run_all.command` instead of the last four. The SQL is in `sql/` and the extra checks are in `analysis/`.
+On a Mac, download the data first. Then double-click `run_all.command` in place of the last four commands. The SQL is in `sql/` and the other checks are in `analysis/`.
 
 ## Limits
 
-The city only records when a ticket closed, not when someone first showed up. About 23% of requests are small one-off types that I left out of the comparison by type. Trash routes are the 2026 ones, so a route that changed since 2023 could be in the wrong place.
+The city records when a ticket closes, but not when a person first arrives. Approximately 23% of the requests are small, rare types, and I did not include them in the comparison by type. The trash routes are from 2026. A route that changed after 2023 can thus be in the wrong district.
