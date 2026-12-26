@@ -1,7 +1,7 @@
 """Bootstrap confidence intervals for the type-adjusted district index.
 
 Input: one row per timed field-service request, 2023-2025, exported from
-core.v_timed_request (see README).
+core.v_timed_request (see sql/02_core.sql).
 
 Resampling is by CALENDAR DAY, not by request. Requests filed on the same day are
 not independent (one missed route produces a burst of tickets that close together),

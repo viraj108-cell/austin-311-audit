@@ -23,7 +23,7 @@ if ! docker compose --profile load run --rm loader > logs/load.log 2>&1; then
   read -r -p "Press return to close."; exit 1
 fi
 echo "loaded" > logs/status.txt
-echo "3/3 Building the Metabase dashboard. Pick an admin password when asked; Claude never sees it."
+echo "3/3 Building the Metabase dashboard. Pick an admin password when asked."
 export MB_ADMIN_EMAIL="birajghimire108@gmail.com"
 if docker compose --profile setup run --rm setup; then
   echo "done" > logs/status.txt
